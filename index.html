@@ -1,0 +1,4276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="wiki-img/favicon.ico">
+  <title>Studypedia — Learning Made Fun</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #1d4ed8;
+      --header-bg: #1e3a8a;
+      --sidebar-bg: #1e293b;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --bg-main: #0f172a;
+      --yellow-accent: #f59e0b;
+      --yellow-hover: #d97706;
+      --card-bg: #1e293b;
+    }
+
+    body {
+  font-family: "Times New Roman", Times, serif;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(rgba(51, 65, 85, 0.44) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background-color: var(--header-bg);
+      color: #fff;
+      height: 70px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border-bottom: 2px solid var(--yellow-accent);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sidebar-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sidebar-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 19px;
+    }
+
+    .brand:hover {
+      color: var(--yellow-accent);
+    }
+
+    .top-bar-search {
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .search-wrapper:focus-within {
+      border-color: var(--yellow-accent);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      padding: 8px 12px 8px 36px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-wrapper input::placeholder {
+      color: #64748b;
+    }
+
+    .search-submit-btn {
+      background: var(--yellow-accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background-color: var(--yellow-accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--yellow-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #f8fafc;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .app-layout {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 70px);
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--border-color);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--yellow-accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .sidebar-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-header-row .sidebar-title {
+      margin-bottom: 0;
+    }
+
+    .page-counter {
+      font-size: 11px;
+      background: #334155;
+      color: #f8fafc;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .sidebar-selector-wrapper select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-links,
+    .sidebar-page-list {
+      list-style: none;
+    }
+
+    .sidebar-links li a,
+    .sidebar-page-list li a {
+      display: block;
+      padding: 6px 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-links li a:hover,
+    .sidebar-page-list li a:hover {
+      background-color: rgba(59, 130, 246, 0.2);
+      color: #fff;
+    }
+
+    .sidebar-page-list li a.active {
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .sidebar-page-list {
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: #0f172a;
+      padding: 4px;
+    }
+
+    .loading-item {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .main-content {
+      flex: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      width: 100%;
+    }
+
+    .status-banner {
+      background-color: #1e3a8a;
+      border-left: 4px solid var(--yellow-accent);
+      color: #f8fafc;
+      padding: 10px 14px;
+      font-size: 13px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      font-family: monospace;
+    }
+
+    .wiki-article {
+      background-color: var(--card-bg);
+      border: 2px solid var(--yellow-accent);
+      border-radius: 6px;
+      padding: 36px 44px;
+      min-height: 380px;
+      overflow: hidden;
+    }
+
+    .top-title {
+      font-size: 30px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      color: var(--yellow-accent);
+    }
+
+    .wiki-h2 {
+      font-size: 21px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+      margin: 28px 0 14px;
+      padding-bottom: 4px;
+      color: #fff;
+    }
+
+    .wiki-h3 {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 18px 0 8px;
+      color: #fff;
+    }
+
+    .wiki-article p {
+      margin-bottom: 14px;
+      color: #cbd5e1;
+    }
+
+    .wiki-article hr {
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      margin: 18px 0;
+    }
+
+    .wiki-link {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    .wiki-link:hover {
+      text-decoration: underline;
+      color: #93c5fd;
+    }
+
+    .wiki-link.broken-link {
+      color: #f87171;
+    }
+
+    .section-block {
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      background-color: #0f172a;
+      line-height: 1.8;
+      color: #cbd5e1;
+    }
+
+    .wiki-columns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+      width: 100%;
+    }
+
+    .wiki-column {
+      flex: 1;
+      min-width: 260px;
+      background-color: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .wiki-infobox {
+      float: right;
+      width: 310px;
+      margin: 0 0 18px 24px;
+      background-color: #0f172a;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .infobox-header {
+      background-color: var(--header-bg);
+      color: #fff;
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 8px 6px;
+      border-bottom: 2px solid var(--yellow-accent);
+    }
+
+    .infobox-data {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox-data tr {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .infobox-label {
+      padding: 6px 8px;
+      font-weight: bold;
+      width: 40%;
+      background-color: #1e293b;
+      color: var(--yellow-accent);
+    }
+
+    .infobox-data-cell {
+      padding: 6px 8px;
+      color: #cbd5e1;
+    }
+
+    .infobox-image-cell {
+      padding: 8px;
+      text-align: center;
+    }
+
+    .infobox-image-cell img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .infobox-caption {
+      margin-top: 6px;
+      color: var(--text-muted);
+    }
+
+    .infobox-subheader {
+      background: #334155;
+      color: #fff;
+      padding: 7px 8px;
+      text-align: left;
+    }
+
+    .wiki-ambox {
+      display: flex;
+      border: 1px solid var(--border-color);
+      background-color: #0f172a;
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left-width: 8px;
+      font-size: 13px;
+    }
+
+    .ambox-notice {
+      border-left-color: var(--primary);
+    }
+
+    .ambox-warn {
+      border-left-color: var(--yellow-accent);
+      background-color: rgba(245, 158, 11, 0.1);
+    }
+
+    .ambox-issue {
+      border-left-color: #ef4444;
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .ambox-text strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .wiki-inline-code {
+      background: #334155;
+      border: 1px solid var(--border-color);
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      color: var(--yellow-accent);
+    }
+
+    .wiki-pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .wiki-dropdown {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .wiki-dropdown[open] {
+      border-color: var(--yellow-accent);
+    }
+
+    .wiki-dropdown-summary {
+      padding: 12px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wiki-dropdown-content {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      background-color: #0f172a;
+    }
+
+    .wiki-page-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .wiki-page-tabs a {
+      padding: 6px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border-color);
+    }
+
+    .wiki-page-tabs a.active {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--yellow-accent);
+    }
+
+    .wiki-chart-container {
+      position: relative;
+      margin: 24px auto;
+      padding: 18px 20px;
+      background-color: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      max-width: 640px;
+      height: 320px;
+    }
+
+    .wiki-chart-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .flashcard-container {
+      margin: 20px 0;
+      cursor: pointer;
+      perspective: 1200px;
+    }
+
+    .flashcard {
+      min-height: 140px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      position: relative;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-front,
+    .flashcard-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .flashcard-front {
+      background: var(--card-bg);
+    }
+
+    .flashcard-back {
+      background: #1e293b;
+      color: var(--yellow-accent);
+      transform: rotateY(180deg);
+    }
+
+    .quiz-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+
+    .quiz-question {
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-option-label {
+      display: flex;
+      gap: 12px;
+      background: #0f172a;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .quiz-option-label input {
+      accent-color: var(--yellow-accent);
+    }
+
+    .quiz-btn {
+      background: var(--yellow-accent);
+      color: #0f172a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .quiz-feedback.correct {
+      color: #10b981;
+    }
+
+    .quiz-feedback.incorrect {
+      color: #ef4444;
+    }
+
+    .wiki-list {
+      margin: 12px 0 12px 24px;
+    }
+
+    .wiki-list-item {
+      margin-bottom: 4px;
+    }
+
+    .wiki-rarity {
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .rarity-common {
+      color: #b0bec5;
+    }
+
+    .rarity-uncommon {
+      color: #4caf50;
+    }
+
+    .rarity-rare {
+      color: #2196f3;
+    }
+
+    .rarity-epic {
+      color: #9c27b0;
+    }
+
+    .rarity-legendary {
+      color: #ff9800;
+    }
+
+    .wiki-effect.effect-rainbow-aura,
+    .wiki-effect.effect-rainbow-wavy,
+    .wiki-effect.effect-rainbow-wavy-letter {
+      font-weight: bold;
+      background: linear-gradient(
+        to right,
+        #ef5350,
+        #f48fb1,
+        #7e57c2,
+        #2196f3,
+        #26a69a,
+        #4caf50,
+        #ffca28,
+        #ef5350
+      );
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rainbowGlow 3s linear infinite;
+    }
+
+    .wiki-effect.effect-rainbow-wavy-letter {
+      display: inline-block;
+    }
+
+    @keyframes rainbowGlow {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    .site-footer {
+      background-color: #1e3a8a;
+      color: #cbd5e1;
+      padding: 32px 24px 20px;
+      border-top: 2px solid var(--yellow-accent);
+      margin-top: auto;
+    }
+
+    .footer-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .footer-brand {
+      color: var(--yellow-accent);
+      margin-bottom: 8px;
+    }
+
+    .footer-desc,
+    .footer-meta {
+      font-size: 13px;
+      color: #93c5fd;
+    }
+
+    .footer-col h5 {
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--yellow-accent);
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    .settings-dropdown {
+      position: relative;
+    }
+
+    .settings-trigger {
+      list-style: none;
+      user-select: none;
+    }
+
+    .settings-trigger::-webkit-details-marker {
+      display: none;
+    }
+
+    .settings-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 210px;
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 6px 0;
+      z-index: 150;
+    }
+
+    .popover-header {
+      font-size: 11px;
+      color: var(--yellow-accent);
+      padding: 6px 14px 4px;
+      font-weight: 700;
+    }
+
+    .popover-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 6px 0;
+    }
+
+    .menu-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: rgba(59, 130, 246, 0.15);
+      color: #fff;
+    }
+
+    .menu-item-danger:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-dialog {
+      background: #1e293b;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+      overflow: hidden;
+    }
+
+    .modal-header,
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-footer {
+      justify-content: flex-end;
+      gap: 10px;
+      border-bottom: none;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .editor-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .editor-field input,
+    .editor-field textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    .editor-view-tabs,
+    .syntax-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tab-btn,
+    .syntax-toolbar button {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--yellow-accent);
+      color: #0f172a;
+    }
+
+    .syntax-toolbar {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .toolbar-label {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .preview-container {
+      min-height: 280px;
+      max-height: 420px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      padding: 20px;
+    }
+
+    .visual-editable {
+      outline: none;
+      min-height: 280px;
+    }
+
+    .visual-mode-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e3a8a;
+      border: 1px solid var(--primary);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .sync-btn,
+    .cancel-btn,
+    .save-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .sync-btn,
+    .save-btn {
+      background: var(--yellow-accent);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .cancel-btn {
+      background: #334155;
+      color: #fff;
+    }
+
+    .changelog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .changelog-item {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--yellow-accent);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    .changelog-meta {
+      color: var(--yellow-accent);
+      font-size: 12px;
+      font-family: monospace;
+    }
+
+    @media (max-width: 680px) {
+      .wiki-columns {
+        flex-direction: column;
+      }
+
+      .wiki-column {
+        width: 100%;
+        min-width: 100%;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+
+      .wiki-infobox {
+        float: none;
+        width: 100%;
+        margin: 16px 0;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .sidebar-toggle {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        bottom: 0;
+        left: 0;
+        z-index: 90;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease-in-out;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .top-bar {
+        height: auto;
+        min-height: 70px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+      }
+
+      .top-bar-search {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .wiki-article {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+<style>
+  .talk-new-topic {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .talk-new-topic input,
+  .talk-new-topic textarea,
+  .talk-reply-input {
+    width: 100%;
+    padding: 10px;
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: #fff;
+    font-family: inherit;
+  }
+
+  .talk-thread-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .talk-thread {
+    padding: 16px;
+    background: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+
+  .talk-thread-title {
+    margin-bottom: 12px;
+    color: var(--yellow-accent);
+  }
+
+  .talk-post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .talk-post {
+    padding: 12px;
+    background: #1e293b;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+
+  .talk-post-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .talk-post-meta strong {
+    color: var(--yellow-accent);
+  }
+
+  .talk-post-message {
+    white-space: normal;
+  }
+
+  .talk-reply-input {
+    margin-top: 12px;
+  }
+.syntax-reference {
+  margin: 12px 0;
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.syntax-reference summary {
+  padding: 10px 14px;
+  color: var(--yellow-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.syntax-reference-content {
+  overflow-x: auto;
+  padding: 0 12px 12px;
+}
+
+.syntax-reference table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.syntax-reference th,
+.syntax-reference td {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.syntax-reference th {
+  color: var(--yellow-accent);
+  background: #1e293b;
+}
+
+.syntax-reference code {
+  color: #93c5fd;
+  white-space: nowrap;
+}
+.initial-loader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(rgba(51, 65, 85, 0.44) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 9999;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.initial-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.initial-loader img {
+  width: 240px;
+  max-width: 75vw;
+  height: auto;
+  animation: loaderPulse 1.6s ease-in-out infinite;
+}
+
+.initial-loader-text {
+  color: var(--yellow-accent);
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.85; }
+}
+</style>
+</head>
+
+<body>
+<body>
+  <div id="initial-loader" class="initial-loader">
+    <img src="wiki-img/logo.png" alt="Studypedia Logo">
+    <div class="initial-loader-text">Loading Studypedia...</div>
+  </div>
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#" class="brand" onclick="navigateWikiPage(event, 'home'); return false;">
+        <img src="wiki-img/logo.png"
+             alt="Studypedia Logo"
+             style="height:50px;width:auto;max-width:185px;object-fit:contain;">
+      </a>
+    </div>
+
+    <div class="top-bar-search">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16"
+             fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+
+        <input type="text"
+               id="page-search"
+               placeholder="Search Studypedia articles..."
+               autocomplete="off"
+               onkeydown="if(event.key === 'Enter') loadPageFromInput()">
+
+        <button type="button"
+                class="search-submit-btn"
+                onclick="loadPageFromInput()"
+                aria-label="Search">
+          Search
+        </button>
+      </div>
+    </div>
+
+    <div class="top-bar-actions">
+      <input type="file"
+             id="csv-file-input"
+             accept=".csv"
+             style="display:none"
+             onchange="handleCsvUpload(event)">
+
+      <button type="button"
+              class="btn btn-outline"
+              id="user-account-btn"
+              onclick="changeCurrentUser()"
+              title="Click to switch account">
+        <span id="current-username">StudentEditor</span>
+      </button>
+
+      <details class="settings-dropdown" id="settings-menu">
+        <summary class="btn btn-outline settings-trigger">⚙️ Settings ▾</summary>
+        <div class="settings-popover">
+          <div class="popover-header">Advanced Options</div>
+          <button type="button"
+                  class="menu-item"
+                  onclick="document.getElementById('csv-file-input').click()">
+            📥 Import CSV
+          </button>
+          <button type="button"
+                  class="menu-item"
+                  onclick="exportPagesToCsv()">
+            📤 Export CSV Backup
+          </button>
+          <div class="popover-divider"></div>
+
+          <button type="button"
+                  class="menu-item menu-item-danger"
+                  onclick="clearOfflineStorage()">
+            🗑️ Clear Local Cache
+          </button>
+        </div>
+      </details>
+
+      <button type="button" class="btn btn-primary" onclick="openEditor(true)">
+        + New Page
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="openEditor(false)">
+        Edit Page
+      </button>
+
+      <button type="button" class="btn btn-outline" onclick="openChangelogModal()">
+        History
+      </button>
+<button type="button"
+        class="btn btn-outline"
+        onclick="openTalkBoardModal()">
+  💬 Talk
+</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="main-sidebar">
+      <div class="sidebar-section">
+        <h4 class="sidebar-title">Quick Navigation</h4>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#" onclick="navigateWikiPage(event, 'home'); return false;">
+              🏠 Home
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="loadRandomPage(); return false;">
+              🎲 Random Article
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-header-row">
+          <h4 class="sidebar-title">Directory</h4>
+          <span class="page-counter" id="page-counter">0 pages</span>
+        </div>
+
+        <div class="sidebar-selector-wrapper">
+          <select id="page-dropdown" aria-label="Select Article"></select>
+        </div>
+
+        <ul class="sidebar-page-list" id="sidebar-page-list">
+          <li class="loading-item">Loading pages...</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h4 class="sidebar-title">Contribute</h4>
+        <ul class="sidebar-links">
+          <li>
+            <a href="#" onclick="openEditor(true); return false;">
+              📝 Create Article
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="populateDirectory(); return false;">
+              🔄 Refresh Directory
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="status-message" class="status-banner" style="display:none;"></div>
+      <article id="page" class="wiki-article"></article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4 class="footer-brand">Studypedia</h4>
+        <p class="footer-desc">
+          An open, student-run knowledge platform for sharing study guides,
+          class notes, and collaborative learning.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li>
+            <a href="#" onclick="navigateWikiPage(event, 'home'); return false;">
+              Welcome Page
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="loadRandomPage(); return false;">
+              Random Page
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="openEditor(true); return false;">
+              Contribute
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>System</h5>
+        <p class="footer-meta">Version: 0.1 Beta</p>
+        <p class="footer-meta">Engine: Studypedia Wiki Parser</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="copyright-year">2026</span> GameCore Corporation.
+      Free student-run study guides.
+    </div>
+  </footer>
+
+  <div id="editor-modal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Wiki Page</h3>
+        <button type="button" class="modal-close-btn" onclick="closeEditor()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="editor-field">
+          <label for="editor-page-title">Page Title</label>
+          <input type="text"
+                 id="editor-page-title"
+                 placeholder="e.g. Honors Biology">
+        </div>
+
+        <div class="editor-view-tabs">
+          <button type="button"
+                  class="tab-btn active"
+                  id="tab-write-btn"
+                  onclick="switchEditorTab('write')">
+            ✏️ Write
+          </button>
+          <button type="button"
+                  class="tab-btn"
+                  id="tab-preview-btn"
+                  onclick="switchEditorTab('preview')">
+            👁️ Live Preview
+          </button>
+        </div>
+
+        <div class="syntax-toolbar" id="editor-toolbar">
+          <span class="toolbar-label">Quick Tools:</span>
+          <button type="button" onclick="insertTag('{h2}', '{/h2}')">Heading</button>
+          <button type="button" onclick="insertTag('{b}', '{/b}')">Bold</button>
+          <button type="button" onclick="insertTag('{i}', '{/i}')">Italic</button>
+          <button type="button" onclick="insertGuidedImage()">🖼️ Image</button>
+          <button type="button" onclick="insertGuidedQuiz()">❓ Quiz</button>
+          <button type="button" onclick="insertGuidedChart()">📊 Chart</button>
+          <button type="button" onclick="insertGuidedFlashcard()">📇 Flashcard</button>
+          <button type="button" onclick="insertTag('{section}\n', '\n{/section}')">Box</button>
+          <button type="button"
+                  onclick='insertTag("{ambox type=&quot;warn&quot; title=&quot;Notice&quot;}", "{/ambox}")'>
+            Banner
+          </button>
+        </div>
+
+        <div class="editor-field" id="write-pane">
+          <label for="editor-content">Article Content</label>
+          <textarea id="editor-content"
+                    rows="16"
+                    placeholder="Write article text..."
+                    oninput="updateLivePreview()"></textarea>
+        </div>
+<details class="syntax-reference">
+  <summary>📖 Wiki syntax reference — click to show or hide</summary>
+
+  <div class="syntax-reference-content">
+    <table>
+      <thead>
+        <tr>
+          <th>What it does</th>
+          <th>Syntax</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Page title</td>
+          <td><code>{top title="Title"}</code></td>
+          <td><code>{top title="Biology"}</code></td>
+        </tr>
+        <tr>
+          <td>Section headings</td>
+          <td><code>{h2}...{/h2}</code> or <code>{h3}...{/h3}</code></td>
+          <td><code>{h2}Overview{/h2}</code></td>
+        </tr>
+        <tr>
+          <td>Bold and italic</td>
+          <td><code>{b}...{/b}</code>, <code>{i}...{/i}</code></td>
+          <td><code>{b}Important{/b}</code></td>
+        </tr>
+        <tr>
+          <td>Line break and horizontal rule</td>
+          <td><code>{break}</code>, <code>{line}</code></td>
+          <td><code>First line{break}Second line</code></td>
+        </tr>
+        <tr>
+          <td>Boxed section</td>
+          <td><code>{section}...{/section}</code></td>
+          <td><code>{section}Notes go here.{/section}</code></td>
+        </tr>
+        <tr>
+          <td>Inline code</td>
+          <td><code>{code}...{/code}</code></td>
+          <td><code>{code}let score = 10;{/code}</code></td>
+        </tr>
+        <tr>
+          <td>Code block</td>
+          <td><code>{codeblock}...{/codeblock}</code></td>
+          <td><code>{codeblock lang="javascript"}console.log("Hi");{/codeblock}</code></td>
+        </tr>
+        <tr>
+          <td>Article link</td>
+          <td><code>{pageLink name="page-name"}Link text{/pageLink}</code></td>
+          <td><code>{pageLink name="guide"}Editing guide{/pageLink}</code></td>
+        </tr>
+        <tr>
+          <td>External link</td>
+          <td><code>{link url="https://example.com"}Link text{/link}</code></td>
+          <td><code>{link url="https://example.com"}Visit site{/link}</code></td>
+        </tr>
+        <tr>
+          <td>Image</td>
+          <td><code>{img url="URL" width="80%" align="center" desc="Description"}</code></td>
+          <td><code>{img url="https://example.com/image.png" desc="Diagram"}</code></td>
+        </tr>
+        <tr>
+          <td>Columns</td>
+          <td><code>{columns}{column}...{/column}{/columns}</code></td>
+          <td><code>{columns}{column}Left{/column}{column}Right{/column}{/columns}</code></td>
+        </tr>
+        <tr>
+          <td>Colored text</td>
+          <td><code>{color value="red"}...{/color}</code></td>
+          <td><code>{color value="#f59e0b"}Highlighted{/color}</code></td>
+        </tr>
+        <tr>
+          <td>Text effect</td>
+          <td><code>{effect type="effect-name"}...{/effect}</code></td>
+          <td><code>{effect type="rainbow-aura"}Colorful text{/effect}</code></td>
+        </tr>
+        <tr>
+          <td>Rainbow wavy letters</td>
+          <td><code>{effect type="rainbow-wavy-letters"}...{/effect}</code></td>
+          <td><code>{effect type="rainbow-wavy-letters"}Hello{/effect}</code></td>
+        </tr>
+        <tr>
+          <td>Rarity label</td>
+          <td><code>{rarity type="common"}...{/rarity}</code></td>
+          <td><code>{rarity type="rare"}Rare{/rarity}</code></td>
+        </tr>
+        <tr>
+          <td>Dropdown</td>
+          <td><code>{dropdown summary="Label"}...{/dropdown}</code></td>
+          <td><code>{dropdown summary="More details"}Hidden text{/dropdown}</code></td>
+        </tr>
+        <tr>
+          <td>Information banner</td>
+          <td><code>{ambox type="notice" title="Title"}...{/ambox}</code></td>
+          <td><code>{ambox type="warn" title="Reminder"}Read this first.{/ambox}</code></td>
+        </tr>
+        <tr>
+          <td>Quote</td>
+          <td><code>{quote author="Name" source="Source"}...{/quote}</code></td>
+          <td><code>{quote author="Einstein"}Example quote.{/quote}</code></td>
+        </tr>
+        <tr>
+          <td>List</td>
+          <td><code>{list}{item}...{/item}{/list}</code></td>
+          <td><code>{list}{item}First{/item}{item}Second{/item}{/list}</code></td>
+        </tr>
+        <tr>
+          <td>Flashcard</td>
+          <td><code>{flashcard front="Question" back="Answer"}</code></td>
+          <td><code>{flashcard front="2 + 2?" back="4"}</code></td>
+        </tr>
+        <tr>
+          <td>Quiz</td>
+          <td><code>{quiz question="..." answer="..."}{option value="..."}...{/option}{/quiz}</code></td>
+          <td><code>{quiz question="Capital of France?" answer="Paris"}{option value="Paris"}Paris{/option}{option value="Rome"}Rome{/option}{/quiz}</code></td>
+        </tr>
+        <tr>
+          <td>Infobox</td>
+          <td><code>{infobox title="Title"}...{/infobox}</code></td>
+          <td><code>{infoRow label="Class"}Biology{/infoRow}</code></td>
+        </tr>
+        <tr>
+          <td>Infobox image</td>
+          <td><code>{infoImage src="URL" caption="Caption"}</code></td>
+          <td><code>{infoImage src="https://example.com/photo.png" caption="Cell diagram"}</code></td>
+        </tr>
+        <tr>
+          <td>Infobox subheading</td>
+          <td><code>{infoSubhead}...{/infoSubhead}</code></td>
+          <td><code>{infoSubhead}Details{/infoSubhead}</code></td>
+        </tr>
+        <tr>
+          <td>Badge and spoiler</td>
+          <td><code>{badge type="type"}...{/badge}</code>, <code>{spoiler}...{/spoiler}</code></td>
+          <td><code>{badge type="notice"}New{/badge}</code></td>
+        </tr>
+        <tr>
+          <td>Chart</td>
+          <td><code>{chart type="bar" title="..." labels="A, B" values="10, 20"}</code></td>
+          <td><code>{chart type="bar" title="Scores" labels="A, B" values="10, 20"}</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+        <div class="editor-field" id="preview-pane" style="display:none;">
+          <div class="visual-mode-banner">
+            <span>
+              ✏️ <strong>Visual Editing Active:</strong>
+              Click article text to edit directly.
+            </span>
+            <button type="button" class="sync-btn" onclick="syncVisualToSource()">
+              Sync to Markup
+            </button>
+          </div>
+
+          <div id="editor-live-preview"
+               class="wiki-article preview-container visual-editable"
+               contenteditable="true"
+               spellcheck="true"
+               oninput="handleVisualInput()"></div>
+        </div>
+
+        <div class="editor-field">
+          <label for="editor-summary">Edit Summary (Optional)</label>
+          <input type="text"
+                 id="editor-summary"
+                 placeholder="Briefly describe your changes">
+        </div>
+
+        <div id="editor-status"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="cancel-btn" onclick="closeEditor()">Cancel</button>
+        <button type="button" class="save-btn" id="save-page-btn" onclick="saveCurrentPage()">
+          Save to Wiki
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="changelog-modal" class="modal-overlay">
+    <div class="modal-dialog" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 id="changelog-modal-title">Page History</h3>
+        <button type="button"
+                class="modal-close-btn"
+                onclick="closeChangelogModal()">×</button>
+      </div>
+
+      <div class="modal-body" id="changelog-modal-body">
+        <p style="color:var(--text-muted)">Loading history...</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button"
+                class="cancel-btn"
+                onclick="closeChangelogModal()">Close</button>
+      </div>
+    </div>
+  </div>
+<div id="talk-board-modal" class="modal-overlay">
+  <div class="modal-dialog" style="max-width:760px;">
+    <div class="modal-header">
+      <h3 id="talk-board-title">Talk</h3>
+
+      <button type="button"
+              class="modal-close-btn"
+              onclick="closeTalkBoardModal()">
+        ×
+      </button>
+    </div>
+
+    <div class="modal-body"
+         id="talk-board-body">
+      <p>Loading discussions...</p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button"
+              class="cancel-btn"
+              onclick="closeTalkBoardModal()">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+
+  <script>
+    let initialLoadComplete = false;
+
+    function hideInitialLoader() {
+      if (initialLoadComplete) {
+        return;
+      }
+      initialLoadComplete = true;
+
+      const loader = document.getElementById("initial-loader");
+      if (loader) {
+        loader.classList.add("hidden");
+        setTimeout(() => loader.remove(), 450);
+      }
+    }
+    "use strict";
+
+    const SCRIPT_URL =
+   "https://script.google.com/macros/s/AKfycbwKM1_m78Jy5NtLZOx7OV2Sp76Nh5fOJ3HD-Yh5hPF7WT0QmHyTmVszU3B5UdS78LgAFQ/exec";
+
+    const DEFAULT_WELCOME_PAGE = "home";
+    const STORAGE_KEY = "studypedia_offline_pages";
+
+    const DEFAULT_WELCOME_CONTENT =
+      `{top name="Home Page" title="Welcome!"}
+
+Welcome to Studypedia, the free student-run encyclopedia study project!
+
+{ambox type="warn" title="Warning"}
+This is a very early access version. You will encounter bugs.
+{/ambox}
+
+{h2}Top Pages{/h2}
+{section}
+  {pageLink name="class-directory"}Class List{/pageLink} |
+  {pageLink name="guide"}Article Create and Edit Guide{/pageLink} |
+  {pageLink name="gamecore"}GameCore Corporation{/pageLink} |
+  {pageLink name="ap-human-geography"}AP Human Geography{/pageLink}
+{/section}
+
+{columns}
+  {column}
+    {section}
+      {h2}Featured Article{/h2}
+      {b}
+        {pageLink name="AP-HuG-25"}Introduction to Political Geography{/pageLink}
+      {/b}
+    {/section}
+  {/column}
+
+  {column}
+    {section}
+      {h2}Did you know?{/h2}
+      That this site runs on Google Sheets?
+    {/section}
+  {/column}
+{/columns}
+`;
+
+    const BUILTIN_PAGES = {
+      home: DEFAULT_WELCOME_CONTENT,
+      guide:
+        `{top title="Article Create and Edit Guide"}
+{h2}How to Create and Edit Articles{/h2}
+Use {b}+ New Page{/b} to create an article and {b}Edit Page{/b} to modify it.
+`,
+      about:
+        `{top title="About Studypedia"}
+Studypedia is a student-run encyclopedia and collaborative study guide repository.
+`
+    };
+
+    let currentPageTitle = "";
+    let currentRawContent = "";
+    let existingPages = [];
+    let isTalkMode = false;
+    let visualSyncTimer = null;
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeHtml(value)
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function uniqueId() {
+      return "uid_" + Math.random().toString(36).substring(2, 9);
+    }
+
+function getPageTabsHtml(title, talkActive) {
+  const safeTitle = escapeAttribute(title);
+
+  return `
+
+  `;
+}
+
+    function switchPageView(event, title, talkMode) {
+      if (event) {
+        event.preventDefault();
+      }
+
+      fetchWikiPage(title, talkMode);
+    }
+
+    function navigateWikiPage(event, pageTitle) {
+      if (event) {
+        event.preventDefault();
+      }
+
+      const dropdown = document.getElementById("page-dropdown");
+
+      if (dropdown) {
+        dropdown.value = pageTitle;
+      }
+
+      fetchWikiPage(pageTitle, false);
+
+      const sidebar = document.getElementById("main-sidebar");
+      if (sidebar) {
+        sidebar.classList.remove("open");
+      }
+    }
+
+    function highlightActiveSidebarPage(pageTitle) {
+      document
+        .querySelectorAll("#sidebar-page-list a")
+        .forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("data-page") === pageTitle
+          );
+        });
+    }
+function parseRegexTags(text) {
+  if (!text) {
+    return "";
+  }
+
+  const preservedCode = [];
+
+  let html =
+    String(text).replace(
+      /\{codeblock(?: lang=["']([^"']+)["'])?\}([\s\S]*?)\{\/codeblock\}/gi,
+      (match, lang, code) => {
+        const marker =
+          `\u0000STUDYPEDIA_CODEBLOCK_${preservedCode.length}\u0000`;
+
+        preservedCode.push({
+          marker,
+          html:
+            `<pre class="wiki-pre"><code${lang
+              ? ` class="language-${escapeAttribute(lang)}"`
+              : ""
+            }>${escapeHtml(code)}</code></pre>`
+        });
+
+        return marker;
+      }
+    );
+
+  html =
+    html.replace(
+      /\{code\}([\s\S]*?)\{\/code\}/gi,
+      (match, code) => {
+        const marker =
+          `\u0000STUDYPEDIA_CODE_${preservedCode.length}\u0000`;
+
+        preservedCode.push({
+          marker,
+          html:
+            `<code class="wiki-inline-code">${escapeHtml(code)}</code>`
+        });
+
+        return marker;
+      }
+    );
+
+  const quizStack = [];
+
+  html = html
+    .replace(
+      /\{chart\s+type=["']([^"']+)["']\s+title=["']([^"']*)["']\s+labels=["']([^"']*)["']\s+values=["']([^"']*)["']\}/gi,
+      (match, type, title, labels, values) => {
+        const chartId =
+          "chart_" + uniqueId();
+
+        return `
+          <div class="wiki-chart-container"
+               contenteditable="false">
+            <canvas id="${chartId}"
+                    class="wiki-chart-canvas"
+                    data-type="${escapeAttribute(type)}"
+                    data-title="${escapeAttribute(title)}"
+                    data-labels="${escapeAttribute(labels)}"
+                    data-values="${escapeAttribute(values)}">
+            </canvas>
+          </div>
+        `;
+      }
+    )
+
+    .replace(
+      /\{effect\s+type=["']rainbow-wavy-letters["']\}([\s\S]*?)\{\/effect\}/gi,
+      (match, words) =>
+        Array.from(words)
+          .map((char, index) => {
+            if (
+              char === " " ||
+              char === "\n" ||
+              char === "\r"
+            ) {
+              return char;
+            }
+
+            return `
+              <span class="wiki-effect effect-rainbow-wavy-letter"
+                    style="animation-delay:${index * 0.08}s">
+                ${escapeHtml(char)}
+              </span>
+            `;
+          })
+          .join("")
+    )
+
+    .replace(
+      /\{dropdown\s+summary=["']([^"']*)["']\}/gi,
+      '<details class="wiki-dropdown">' +
+      '<summary class="wiki-dropdown-summary">$1</summary>' +
+      '<div class="wiki-dropdown-content">'
+    )
+    .replace(
+      /\{\/dropdown\}/gi,
+      "</div></details>"
+    )
+
+    .replace(
+      /\{img\s+url=["']([^"']+)["'](?:\s+width=["']([^"']+)["'])?(?:\s+height=["']([^"']+)["'])?(?:\s+align=["']([^"']+)["'])?(?:\s+desc=["']([^"']*)["'])?\}/gi,
+      (match, url, width, height, align, desc) => {
+        const style = [
+          width
+            ? `width:${width}`
+            : "max-width:100%",
+          height
+            ? `height:${height}`
+            : "height:auto",
+          align === "center"
+            ? "display:block;margin-left:auto;margin-right:auto"
+            : align === "right"
+              ? "display:block;margin-left:auto;margin-right:0"
+              : "display:block;margin-left:0;margin-right:auto"
+        ].join(";");
+
+        return `
+          <img src="${escapeAttribute(url)}"
+               alt="${escapeAttribute(desc || "Wiki Media")}"
+               title="${escapeAttribute(desc || "")}"
+               style="${escapeAttribute(style)};border-radius:4px;object-fit:contain">
+        `;
+      }
+    )
+
+    .replace(
+      /\{columns\}/gi,
+      '<div class="wiki-columns">'
+    )
+    .replace(
+      /\{\/columns\}/gi,
+      "</div>"
+    )
+    .replace(
+      /\{column\}/gi,
+      '<div class="wiki-column">'
+    )
+    .replace(
+      /\{\/column\}/gi,
+      "</div>"
+    )
+
+    .replace(
+      /\{color\s+value=["']([^"']+)["']\}([\s\S]*?)\{\/color\}/gi,
+      '<span class="wiki-color" style="color:$1">$2</span>'
+    )
+    .replace(
+      /\{effect\s+type=["']([^"']+)["']\}([\s\S]*?)\{\/effect\}/gi,
+      '<span class="wiki-effect effect-$1">$2</span>'
+    )
+    .replace(
+      /\{rarity\s+type=["']([^"']+)["']\}([\s\S]*?)\{\/rarity\}/gi,
+      '<span class="wiki-rarity rarity-$1">$2</span>'
+    )
+
+    .replace(
+      /\{top(?:\s+name=["']([^"']+)["'])?(?:\s+title=["']([^"']+)["'])?\}/gi,
+      (match, tabName, headerTitle) => {
+        if (tabName) {
+          document.title =
+            `${tabName} - Studypedia, the free knowledge base`;
+        } else if (headerTitle) {
+          document.title =
+            `${headerTitle} - Studypedia, the free knowledge base`;
+        }
+
+        return headerTitle
+          ? `<h1 class="top-title">${escapeHtml(headerTitle)}</h1>`
+          : "";
+      }
+    )
+
+    .replace(
+      /\{h2\}([\s\S]*?)\{\/h2\}/gi,
+      '<h2 class="wiki-h2">$1</h2>'
+    )
+    .replace(
+      /\{h3\}([\s\S]*?)\{\/h3\}/gi,
+      '<h3 class="wiki-h3">$1</h3>'
+    )
+
+    .replace(
+      /\{infobox\s+title=["']([^"']*)["']\}/gi,
+      '<aside class="wiki-infobox">' +
+      '<div class="infobox-header">$1</div>' +
+      '<table class="infobox-data">'
+    )
+    .replace(
+      /\{\/infobox\}/gi,
+      "</table></aside>"
+    )
+    .replace(
+      /\{infoImage\s+src=["']([^"']+)["'](?:\s+caption=["']([^"']*)["'])?\}/gi,
+      (match, src, caption) => `
+        <tr>
+          <td colspan="2"
+              class="infobox-image-cell">
+            <img src="${escapeAttribute(src)}"
+                 alt="${escapeAttribute(caption || "Infobox visual")}">
+            ${caption
+              ? `<div class="infobox-caption">${escapeHtml(caption)}</div>`
+              : ""}
+          </td>
+        </tr>
+      `
+    )
+    .replace(
+      /\{infoSubhead\}([\s\S]*?)\{\/infoSubhead\}/gi,
+      '<tr>' +
+      '<th colspan="2" class="infobox-subheader">$1</th>' +
+      '</tr>'
+    )
+    .replace(
+      /\{infoRow\s+label=["']([^"']*)["']\}([\s\S]*?)\{\/infoRow\}/gi,
+      '<tr>' +
+      '<th scope="row" class="infobox-label">$1</th>' +
+      '<td class="infobox-data-cell">$2</td>' +
+      '</tr>'
+    )
+
+    .replace(
+      /\{ambox\s+type=["']([^"']+)["']\s+title=["']([^"']*)["']\}([\s\S]*?)\{\/ambox\}/gi,
+      (match, type, title, body) => `
+        <div class="wiki-ambox ambox-${escapeAttribute(type)}">
+          <div class="ambox-text">
+            <strong>${escapeHtml(title)}</strong>
+            ${body}
+          </div>
+        </div>
+      `
+    )
+
+    .replace(
+      /\{quote(?:\s+author=["']([^"']+)["'])?(?:\s+source=["']([^"']+)["'])?\}([\s\S]*?)\{\/quote\}/gi,
+      (match, author, source, quoteText) => {
+        let citation = "";
+
+        if (author) {
+          citation =
+            `<cite>— ${escapeHtml(author)}${source
+              ? ", " + escapeHtml(source)
+              : ""
+            }</cite>`;
+        }
+
+        return `
+          <blockquote>
+            ${escapeHtml(quoteText)}
+            ${citation}
+          </blockquote>
+        `;
+      }
+    )
+
+    .replace(
+      /\{list\}/gi,
+      '<ul class="wiki-list">'
+    )
+    .replace(
+      /\{\/list\}/gi,
+      "</ul>"
+    )
+    .replace(
+      /\{item\}([\s\S]*?)\{\/item\}/gi,
+      '<li class="wiki-list-item">$1</li>'
+    )
+
+    .replace(
+      /\{flashcard\s+front=["']([^"']*)["']\s+back=["']([^"']*)["']\}/gi,
+      (match, front, back) => `
+        <div class="flashcard-container"
+             onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
+          <div class="flashcard">
+            <div class="flashcard-front">
+              ${escapeHtml(front)}
+            </div>
+            <div class="flashcard-back">
+              ${escapeHtml(back)}
+            </div>
+          </div>
+        </div>
+      `
+    )
+
+    .replace(
+      /\{quiz\s+question=["']([^"']*)["']\s+answer=["']([^"']*)["']\}/gi,
+      (match, question, answer) => {
+        const quizId =
+          uniqueId();
+
+        quizStack.push(quizId);
+
+        return `
+          <div class="quiz-block"
+               data-correct="${escapeAttribute(answer)}"
+               id="${quizId}">
+            <div class="quiz-question">
+              ${escapeHtml(question)}
+            </div>
+            <div class="quiz-options">
+        `;
+      }
+    )
+
+    .replace(
+      /\{option\s+value=["']([^"']*)["']\}([\s\S]*?)\{\/option\}/gi,
+      (match, value, label) => {
+        const quizId =
+          quizStack[
+            quizStack.length - 1
+          ] || "default";
+
+        return `
+          <label class="quiz-option-label">
+            <input type="radio"
+                   name="quiz-opt-${quizId}"
+                   value="${escapeAttribute(value)}">
+            <span>${escapeHtml(label)}</span>
+          </label>
+        `;
+      }
+    )
+
+    .replace(
+      /\{\/quiz\}/gi,
+      () => {
+        quizStack.pop();
+
+        return `
+            </div>
+            <button type="button"
+                    class="quiz-btn"
+                    onclick="checkQuizAnswer(this)">
+              Submit Answer
+            </button>
+            <div class="quiz-feedback"></div>
+          </div>
+        `;
+      }
+    )
+
+    .replace(
+      /\{spoiler\}([\s\S]*?)\{\/spoiler\}/gi,
+      '<span class="wiki-spoiler">$1</span>'
+    )
+    .replace(
+      /\{badge\s+type=["']([^"']+)["']\}([\s\S]*?)\{\/badge\}/gi,
+      '<span class="wiki-badge badge-$1">$2</span>'
+    )
+
+    .replace(
+      /\{b\}([\s\S]*?)\{\/b\}/gi,
+      "<strong>$1</strong>"
+    )
+    .replace(
+      /\{i\}([\s\S]*?)\{\/i\}/gi,
+      "<em>$1</em>"
+    )
+
+    .replace(
+      /\{section\}/gi,
+      '<div class="section-block">'
+    )
+    .replace(
+      /\{\/section\}/gi,
+      "</div>"
+    )
+    .replace(
+      /\{break\}/gi,
+      "<br>"
+    )
+    .replace(
+      /\{line\}/gi,
+      "<hr>"
+    )
+    .replace(
+      /\{\/\}/gi,
+      "</div>"
+    )
+    .replace(
+      /\{\/info\}/gi,
+      "</div>"
+    )
+    .replace(
+      /\{info\}/gi,
+      '<div class="info-box">'
+    )
+
+    .replace(
+      /\{pageLink\s+name=["']([^"']+)["']\}([\s\S]*?)\{\/pageLink\}/gi,
+      (match, target, text) => {
+        const broken =
+          !existingPages.includes(target);
+
+        const linkClass =
+          broken
+            ? "wiki-link broken-link"
+            : "wiki-link";
+
+        return `
+          <a class="${linkClass}"
+             href="#"
+             data-page="${escapeAttribute(target)}"
+             ${broken
+               ? 'title="Page does not exist yet"'
+               : ""}
+             onclick="navigateWikiPage(event, this.dataset.page)">
+            ${text}
+          </a>
+        `;
+      }
+    )
+
+    .replace(
+      /\{link\s+url=["']([^"']+)["']\}([\s\S]*?)\{\/link\}/gi,
+      '<a class="wiki-link" href="$1" target="_blank" rel="noopener noreferrer">$2</a>'
+    );
+
+  preservedCode.forEach(item => {
+    html =
+      html
+        .split(item.marker)
+        .join(item.html);
+  });
+
+  return html;
+}
+    function checkQuizAnswer(button) {
+      const block = button.closest(".quiz-block");
+      const selected = block.querySelector('input[type="radio"]:checked');
+      const feedback = block.querySelector(".quiz-feedback");
+      const correctAnswer = block.getAttribute("data-correct");
+
+      if (!selected) {
+        feedback.className = "quiz-feedback";
+        feedback.textContent =
+          "Please select an option before submitting.";
+        return;
+      }
+
+      if (selected.value === correctAnswer) {
+        feedback.className = "quiz-feedback correct";
+        feedback.textContent = "Correct! Well done.";
+      } else {
+        feedback.className = "quiz-feedback incorrect";
+        feedback.textContent = "Incorrect. Try again!";
+      }
+    }
+
+    function getLocalPages() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : {};
+      } catch (error) {
+        console.error("Failed to read localStorage:", error);
+        return {};
+      }
+    }
+
+    function saveLocalPage(title, content) {
+      if (!title) {
+        return;
+      }
+
+      const pages = getLocalPages();
+      pages[title] = content;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pages));
+      } catch (error) {
+        console.warn("Could not write localStorage:", error);
+      }
+    }
+
+    function renderDirectoryList(pages) {
+      const dropdown = document.getElementById("page-dropdown");
+      const sidebarList = document.getElementById("sidebar-page-list");
+      const counter = document.getElementById("page-counter");
+
+      if (!dropdown || !sidebarList) {
+        return;
+      }
+
+      dropdown.innerHTML = "";
+      sidebarList.innerHTML = "";
+
+      if (counter) {
+        counter.textContent =
+          `${pages.length} page${pages.length === 1 ? "" : "s"}`;
+      }
+
+      pages.forEach(title => {
+        if (!title) {
+          return;
+        }
+
+        const option = document.createElement("option");
+        option.value = title;
+        option.textContent = title;
+        dropdown.appendChild(option);
+
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+
+        link.href = "#";
+        link.textContent = title;
+        link.setAttribute("data-page", title);
+
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          navigateWikiPage(event, title);
+        });
+
+        li.appendChild(link);
+        sidebarList.appendChild(li);
+      });
+    }
+
+    async function populateDirectory(selectedToKeep) {
+      const status = document.getElementById("status-message");
+      const localPages = getLocalPages();
+
+      const initial = new Set([
+        ...Object.keys(BUILTIN_PAGES),
+        ...Object.keys(localPages)
+      ]);
+
+      existingPages = Array.from(initial);
+
+      try {
+        const response = await fetch(
+          `${SCRIPT_URL}?list=true`,
+          { method: "GET", redirect: "follow" }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Directory request failed: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (Array.isArray(data.pages)) {
+          existingPages =
+            Array.from(new Set([...existingPages, ...data.pages]));
+        }
+      } catch (error) {
+        if (status) {
+          status.style.display = "block";
+          status.textContent =
+            "Offline mode: loaded articles from local storage.";
+
+          setTimeout(() => {
+            status.style.display = "none";
+          }, 3500);
+        }
+      }
+
+      renderDirectoryList(existingPages);
+
+      const pageToLoad =
+        selectedToKeep ||
+        currentPageTitle ||
+        DEFAULT_WELCOME_PAGE;
+
+      const dropdown =
+        document.getElementById("page-dropdown");
+
+      if (dropdown) {
+        dropdown.value = pageToLoad;
+      }
+
+      fetchWikiPage(pageToLoad, false);
+    }
+
+    function renderPageContent(title, raw) {
+      const page = document.getElementById("page");
+
+      if (!page) {
+        return;
+      }
+
+      const displayTitle =
+        isTalkMode ? `Talk: ${title}` : title;
+
+      document.title =
+        `${displayTitle} - Studypedia, the free knowledge base`;
+
+      page.innerHTML =
+        getPageTabsHtml(title, isTalkMode) +
+        parseRegexTags(raw);
+
+      initWikiCharts(page);
+      hideInitialLoader();
+    }
+
+    async function fetchWikiPage(title, talkMode = false) {
+      title = String(title || "").trim();
+
+      if (!title) {
+        return;
+      }
+
+      currentPageTitle = title;
+      isTalkMode = talkMode;
+
+      highlightActiveSidebarPage(title);
+
+      const cacheKey =
+        talkMode ? `Talk:${title}` : title;
+
+      const page =
+        document.getElementById("page");
+
+      const status =
+        document.getElementById("status-message");
+
+      const search =
+        document.getElementById("page-search");
+
+      if (search) {
+        search.value = title;
+      }
+
+      const localPages = getLocalPages();
+      const cachedContent =
+        localPages[cacheKey] ||
+        (!talkMode ? BUILTIN_PAGES[title] : null);
+
+      if (!navigator.onLine && cachedContent) {
+        currentRawContent = cachedContent;
+
+        if (status) {
+          status.style.display = "none";
+        }
+
+        renderPageContent(title, cachedContent);
+        return;
+      }
+
+      if (page) {
+        page.innerHTML =
+          getPageTabsHtml(title, talkMode);
+      }
+
+      if (status) {
+        status.style.display = "block";
+        status.textContent =
+          `Loading ${talkMode ? "Talk:" : ""}"${title}"...`;
+      }
+
+      const queryUrl =
+        `${SCRIPT_URL}?page=${encodeURIComponent(title)}${talkMode ? "&talk=true" : ""}`;
+
+      const startTime = Date.now();
+      const maxDuration = 8000;
+      let retryDelay = 1000;
+      let rawContent = "";
+      let fetched = false;
+
+      while (Date.now() - startTime < maxDuration) {
+        try {
+          const response =
+            await fetch(queryUrl, {
+              method: "GET",
+              redirect: "follow"
+            });
+
+          if (!response.ok) {
+            throw new Error(
+              `HTTP status ${response.status}`
+            );
+          }
+
+          rawContent =
+            await response.text();
+
+          fetched = true;
+          break;
+        } catch (error) {
+          const remaining =
+            maxDuration -
+            (Date.now() - startTime);
+
+          if (remaining <= 0) {
+            break;
+          }
+
+          await new Promise(resolve =>
+            setTimeout(
+              resolve,
+              Math.min(retryDelay, remaining)
+            )
+          );
+
+          retryDelay =
+            Math.min(retryDelay * 1.5, 4000);
+        }
+      }
+
+      if (fetched &&
+          rawContent &&
+          rawContent.trim()) {
+        currentRawContent = rawContent;
+        saveLocalPage(cacheKey, rawContent);
+
+        if (status) {
+          status.style.display = "none";
+        }
+
+        renderPageContent(title, rawContent);
+        return;
+      }
+
+      if (cachedContent) {
+        currentRawContent = cachedContent;
+
+        if (status) {
+          status.style.display = "block";
+          status.textContent =
+            "Showing offline cached version.";
+
+          setTimeout(() => {
+            status.style.display = "none";
+          }, 2500);
+        }
+
+        renderPageContent(title, cachedContent);
+        return;
+      }
+
+      if (fetched) {
+        currentRawContent = talkMode
+          ? `{top name="Talk: ${title}" title="Talk: ${title}"}
+{ambox type="notice" title="Empty Talk Page"}
+No discussions yet. Click Edit Page to start a conversation.
+{/ambox}`
+          : `{top name="${title}" title="${title}"}
+{ambox type="notice" title="Uncreated Page"}
+This page does not have content yet.
+{/ambox}`;
+
+        if (status) {
+          status.style.display = "none";
+        }
+
+        renderPageContent(
+          title,
+          currentRawContent
+        );
+        return;
+      }
+
+      currentRawContent =
+        `{top name="${title}" title="${title}"}
+{ambox type="warn" title="Offline / New Page"}
+Could not reach cloud storage and no local copy exists.
+{/ambox}`;
+
+      if (status) {
+        status.style.display = "none";
+      }
+
+      renderPageContent(
+        title,
+        currentRawContent
+      );
+    }
+
+    function loadPageFromInput() {
+      const search =
+        document
+          .getElementById("page-search")
+          .value
+          .trim();
+
+      const dropdown =
+        document
+          .getElementById("page-dropdown");
+
+      const target =
+        search ||
+        (dropdown ? dropdown.value : "") ||
+        DEFAULT_WELCOME_PAGE;
+
+      fetchWikiPage(target, false);
+    }
+
+    function loadRandomPage() {
+      const usablePages =
+        existingPages.filter(Boolean);
+
+      if (!usablePages.length) {
+        return;
+      }
+
+      const randomIndex =
+        Math.floor(
+          Math.random() *
+          usablePages.length
+        );
+
+      fetchWikiPage(
+        usablePages[randomIndex],
+        false
+      );
+    }
+
+    function openEditor(isNew) {
+      const modal =
+        document.getElementById("editor-modal");
+
+      const modalTitle =
+        document.getElementById("modal-title");
+
+      const titleInput =
+        document.getElementById("editor-page-title");
+
+      const contentInput =
+        document.getElementById("editor-content");
+
+      const status =
+        document.getElementById("editor-status");
+
+      const summary =
+        document.getElementById("editor-summary");
+
+      if (summary) {
+        summary.value = "";
+      }
+
+      if (status) {
+        status.textContent = "";
+      }
+
+      if (isNew) {
+        isTalkMode = false;
+
+        if (modalTitle) {
+          modalTitle.textContent =
+            "Create New Studypedia Article";
+        }
+
+        if (titleInput) {
+          titleInput.value = "";
+          titleInput.disabled = false;
+        }
+
+        if (contentInput) {
+          contentInput.value =
+            `{top title="Title"}
+{h2}Overview{/h2}
+Write introductory notes here...
+`;
+        }
+      } else if (isTalkMode) {
+        if (modalTitle) {
+          modalTitle.textContent =
+            `Edit Talk Page: ${currentPageTitle}`;
+        }
+
+        if (titleInput) {
+          titleInput.value = currentPageTitle;
+          titleInput.disabled = true;
+        }
+
+        if (contentInput) {
+          const placeholder =
+            currentRawContent.includes(
+              "This talk page is empty"
+            ) ||
+            currentRawContent.includes(
+              "No discussions yet"
+            );
+
+          contentInput.value =
+            placeholder
+              ? `{top title="Talk: ${currentPageTitle}"}
+{h2}New Topic{/h2}
+Write your comment here.
+{line}`
+              : currentRawContent;
+        }
+      } else {
+        if (modalTitle) {
+          modalTitle.textContent =
+            `Edit: ${currentPageTitle || DEFAULT_WELCOME_PAGE}`;
+        }
+
+        if (titleInput) {
+          titleInput.value =
+            currentPageTitle ||
+            DEFAULT_WELCOME_PAGE;
+
+          titleInput.disabled = false;
+        }
+
+        if (contentInput) {
+          contentInput.value =
+            currentRawContent ||
+            DEFAULT_WELCOME_CONTENT;
+        }
+      }
+
+      if (modal) {
+        modal.style.display = "flex";
+      }
+
+      switchEditorTab("write");
+    }
+
+    function closeEditor() {
+      const modal =
+        document.getElementById("editor-modal");
+
+      if (modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    function switchEditorTab(tab) {
+      const writePane =
+        document.getElementById("write-pane");
+
+      const previewPane =
+        document.getElementById("preview-pane");
+
+      const writeTab =
+        document.getElementById("tab-write-btn");
+
+      const previewTab =
+        document.getElementById("tab-preview-btn");
+
+      if (tab === "preview") {
+        writePane.style.display = "none";
+        previewPane.style.display = "block";
+
+        writeTab.classList.remove("active");
+        previewTab.classList.add("active");
+
+        updateLivePreview();
+      } else {
+        previewPane.style.display = "none";
+        writePane.style.display = "block";
+
+        previewTab.classList.remove("active");
+        writeTab.classList.add("active");
+      }
+    }
+
+    function updateLivePreview() {
+      const raw =
+        document
+          .getElementById("editor-content")
+          .value;
+
+      const preview =
+        document
+          .getElementById("editor-live-preview");
+
+      if (preview) {
+        preview.innerHTML =
+          parseRegexTags(
+            raw || "*No content typed yet*"
+          );
+
+        initWikiCharts(preview);
+      }
+    }
+
+    function insertTag(openTag, closeTag) {
+      const textarea =
+        document.getElementById("editor-content");
+
+      if (!textarea) {
+        return;
+      }
+
+      const start =
+        textarea.selectionStart;
+
+      const end =
+        textarea.selectionEnd;
+
+      const selected =
+        textarea.value.substring(start, end);
+
+      const replacement =
+        openTag +
+        (selected || "Sample text") +
+        closeTag;
+
+      textarea.value =
+        textarea.value.substring(0, start) +
+        replacement +
+        textarea.value.substring(end);
+
+      textarea.focus();
+
+      textarea.selectionStart =
+        start + openTag.length;
+
+      textarea.selectionEnd =
+        start + replacement.length -
+        closeTag.length;
+
+      updateLivePreview();
+    }
+
+    function insertGuidedImage() {
+      const url =
+        prompt(
+          "Image URL:",
+          "https://example.com/image.png"
+        );
+
+      if (!url) {
+        return;
+      }
+
+      const desc =
+        prompt(
+          "Description:",
+          "Diagram"
+        ) || "";
+
+      insertTag(
+        `\n{img url="${escapeAttribute(url)}" desc="${escapeAttribute(desc)}" align="center" width="80%"}\n`,
+        ""
+      );
+    }
+
+    function insertGuidedQuiz() {
+      const question =
+        prompt(
+          "Quiz question:",
+          "What is the capital of France?"
+        );
+
+      if (!question) {
+        return;
+      }
+
+      const correct =
+        prompt("Correct answer:", "Paris");
+
+      if (!correct) {
+        return;
+      }
+
+      const wrong1 =
+        prompt("Incorrect option 1:", "London") ||
+        "Option B";
+
+      const wrong2 =
+        prompt("Incorrect option 2:", "Berlin") ||
+        "Option C";
+
+      insertTag(
+        `\n{quiz question="${escapeAttribute(question)}" answer="${escapeAttribute(correct)}"}
+  {option value="${escapeAttribute(correct)}"}${escapeHtml(correct)}{/option}
+  {option value="${escapeAttribute(wrong1)}"}${escapeHtml(wrong1)}{/option}
+  {option value="${escapeAttribute(wrong2)}"}${escapeHtml(wrong2)}{/option}
+{/quiz}\n`,
+        ""
+      );
+    }
+
+    function insertGuidedFlashcard() {
+      const front =
+        prompt(
+          "Flashcard front:",
+          "Photosynthesis"
+        );
+
+      if (!front) {
+        return;
+      }
+
+      const back =
+        prompt(
+          "Flashcard back:",
+          "Process plants use to convert sunlight into food."
+        );
+
+      if (!back) {
+        return;
+      }
+
+      insertTag(
+        `\n{flashcard front="${escapeAttribute(front)}" back="${escapeAttribute(back)}"}\n`,
+        ""
+      );
+    }
+
+    function insertGuidedChart() {
+      const type =
+        (
+          prompt(
+            "Chart type:",
+            "bar"
+          ) || "bar"
+        ).toLowerCase();
+
+      const title =
+        prompt(
+          "Chart title:",
+          "Quarterly Test Averages"
+        );
+
+      if (!title) {
+        return;
+      }
+
+      const labels =
+        prompt(
+          "Labels:",
+          "Q1, Q2, Q3, Q4"
+        );
+
+      if (!labels) {
+        return;
+      }
+
+      const values =
+        prompt(
+          "Values:",
+          "78, 84, 89, 92"
+        );
+
+      if (!values) {
+        return;
+      }
+
+      insertTag(
+        `\n{chart type="${escapeAttribute(type)}" title="${escapeAttribute(title)}" labels="${escapeAttribute(labels)}" values="${escapeAttribute(values)}"}\n`,
+        ""
+      );
+    }
+
+    function syncVisualToSource() {
+      // This version keeps visual editing in preview-only mode.
+      updateLivePreview();
+    }
+
+    function handleVisualInput() {
+      clearTimeout(visualSyncTimer);
+
+      visualSyncTimer =
+        setTimeout(updateLivePreview, 400);
+    }
+
+    async function saveCurrentPage() {
+      const titleInput =
+        document.getElementById("editor-page-title");
+
+      const contentInput =
+        document.getElementById("editor-content");
+
+      const summaryInput =
+        document.getElementById("editor-summary");
+
+      const status =
+        document.getElementById("editor-status");
+
+      const saveButton =
+        document.getElementById("save-page-btn");
+
+      const title =
+        titleInput.value.trim();
+
+      const content =
+        contentInput.value;
+
+      if (!title) {
+        status.textContent =
+          "Please enter a valid page title.";
+        return;
+      }
+
+      const cacheKey =
+        isTalkMode
+          ? `Talk:${title}`
+          : title;
+
+      saveLocalPage(cacheKey, content);
+
+      if (!isTalkMode) {
+        BUILTIN_PAGES[title] = content;
+
+        if (!existingPages.includes(title)) {
+          existingPages.push(title);
+          renderDirectoryList(existingPages);
+        }
+      }
+
+      const rawSummary =
+        summaryInput.value.trim();
+
+      const summary =
+        rawSummary
+          ? `${activeWikiUser}: ${rawSummary}`
+          : `${activeWikiUser} updated ${isTalkMode ? "talk page" : "article"}`;
+
+      saveButton.disabled = true;
+      saveButton.textContent =
+        "Saving...";
+
+      status.textContent =
+        isTalkMode
+          ? "Saving talk page..."
+          : "Saving article...";
+
+      try {
+        const response =
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: {
+              "Content-Type":
+                "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+              title,
+              content,
+              summary,
+              isTalk: isTalkMode
+            })
+          });
+
+        const result =
+          await response.json();
+
+        if (result.status !== "success") {
+          throw new Error(
+            result.message ||
+            "Save rejected"
+          );
+        }
+
+        status.textContent =
+          `${isTalkMode ? "Talk page" : "Page"} "${title}" saved!`;
+
+        setTimeout(() => {
+          closeEditor();
+
+          if (isTalkMode) {
+            fetchWikiPage(
+              title,
+              true
+            );
+          } else {
+            populateDirectory(title);
+          }
+        }, 800);
+      } catch (error) {
+        status.textContent =
+          `Offline: Saved "${cacheKey}" to browser localStorage.`;
+
+        setTimeout(() => {
+          closeEditor();
+          fetchWikiPage(
+            title,
+            isTalkMode
+          );
+        }, 1000);
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent =
+          "Save to Wiki";
+      }
+    }
+
+    function initWikiCharts(root = document) {
+      if (typeof Chart === "undefined") {
+        return;
+      }
+
+      const canvases =
+        root.querySelectorAll(
+          ".wiki-chart-canvas:not([data-rendered])"
+        );
+
+      canvases.forEach(canvas => {
+        const context =
+          canvas.getContext("2d");
+
+        if (!context) {
+          return;
+        }
+
+        const type =
+          (
+            canvas.getAttribute("data-type") ||
+            "bar"
+          ).toLowerCase();
+
+        const title =
+          canvas.getAttribute("data-title") ||
+          "";
+
+        const labels =
+          (
+            canvas.getAttribute("data-labels") ||
+            ""
+          )
+            .split(",")
+            .map(value => value.trim())
+            .filter(Boolean);
+
+        const values =
+          (
+            canvas.getAttribute("data-values") ||
+            ""
+          )
+            .split(",")
+            .map(value => Number(value.trim()))
+            .filter(value => !Number.isNaN(value));
+
+        const palette = [
+          "#3b82f6",
+          "#f59e0b",
+          "#10b981",
+          "#ef4444",
+          "#8b5cf6",
+          "#06b6d4",
+          "#f97316"
+        ];
+
+        const isDonutPie =
+          type === "pie" ||
+          type === "doughnut";
+
+        try {
+          new Chart(context, {
+            type,
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: title,
+                  data: values,
+                  backgroundColor:
+                    isDonutPie
+                      ? palette.slice(0, values.length)
+                      : type === "line"
+                        ? "rgba(59,130,246,0.25)"
+                        : "#3b82f6",
+                  borderColor:
+                    type === "line"
+                      ? "#3b82f6"
+                      : "#1e293b",
+                  borderWidth:
+                    type === "line"
+                      ? 3
+                      : 1
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              title: {
+                display: Boolean(title),
+                text: title,
+                fontColor: "#f8fafc",
+                fontSize: 14
+              },
+              legend: {
+                display: isDonutPie,
+                labels: {
+                  fontColor: "#cbd5e1"
+                }
+              },
+              scales:
+                isDonutPie
+                  ? {}
+                  : {
+                      xAxes: [
+                        {
+                          ticks: {
+                            fontColor: "#94a3b8"
+                          },
+                          gridLines: {
+                            color: "#334155"
+                          }
+                        }
+                      ],
+                      yAxes: [
+                        {
+                          ticks: {
+                            fontColor:
+                              "#94a3b8",
+                            beginAtZero: true
+                          },
+                          gridLines: {
+                            color: "#334155"
+                          }
+                        }
+                      ]
+                    }
+            }
+          });
+
+          canvas.setAttribute(
+            "data-rendered",
+            "true"
+          );
+        } catch (error) {
+          console.error(
+            "Chart render failed:",
+            error
+          );
+        }
+      });
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0;
+           i < text.length;
+           i++) {
+        const character =
+          text[i];
+
+        const next =
+          text[i + 1];
+
+        if (inQuotes) {
+          if (
+            character === '"' &&
+            next === '"'
+          ) {
+            current += '"';
+            i++;
+          } else if (
+            character === '"'
+          ) {
+            inQuotes = false;
+          } else {
+            current += character;
+          }
+
+          continue;
+        }
+
+        if (character === '"') {
+          inQuotes = true;
+        } else if (
+          character === ","
+        ) {
+          row.push(current);
+          current = "";
+        } else if (
+          character === "\n" ||
+          character === "\r"
+        ) {
+          row.push(current);
+          rows.push(row);
+
+          row = [];
+          current = "";
+
+          if (
+            character === "\r" &&
+            next === "\n"
+          ) {
+            i++;
+          }
+        } else {
+          current += character;
+        }
+      }
+
+      if (
+        current ||
+        row.length
+      ) {
+        row.push(current);
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function escapeCsvCell(value) {
+      const text =
+        String(value ?? "");
+
+      if (
+        text.includes('"') ||
+        text.includes(",") ||
+        text.includes("\n") ||
+        text.includes("\r")
+      ) {
+        return `"${text.replace(/"/g, '""')}"`;
+      }
+
+      return text;
+    }
+
+    function handleCsvUpload(event) {
+      const file =
+        event.target.files[0];
+
+      if (!file) {
+        return;
+      }
+
+      const reader =
+        new FileReader();
+
+      reader.onload =
+        loadedEvent => {
+          const rows =
+            parseCSV(
+              loadedEvent.target.result
+            );
+
+          if (!rows.length) {
+            return;
+          }
+
+          const localPages =
+            getLocalPages();
+
+          let importedCount =
+            0;
+
+          rows.forEach(
+            (row, index) => {
+              if (
+                row.length < 2
+              ) {
+                return;
+              }
+
+              const title =
+                row[0].trim();
+
+              const content =
+                row[1];
+
+              if (
+                index === 0 &&
+                title.toLowerCase() ===
+                  "title" &&
+                content.trim().toLowerCase() ===
+                  "content"
+              ) {
+                return;
+              }
+
+              if (title) {
+                localPages[
+                  title
+                ] = content;
+
+                BUILTIN_PAGES[
+                  title
+                ] = content;
+
+                importedCount++;
+              }
+            }
+          );
+
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify(
+                localPages
+              )
+            );
+          } catch (error) {
+            console.warn(
+              "Could not cache imported CSV:",
+              error
+            );
+          }
+
+          existingPages =
+            Array.from(
+              new Set([
+                ...Object.keys(
+                  BUILTIN_PAGES
+                ),
+                ...Object.keys(
+                  localPages
+                ),
+                ...existingPages
+              ])
+            );
+
+          renderDirectoryList(
+            existingPages
+          );
+
+          const status =
+            document
+              .getElementById(
+                "status-message"
+              );
+
+          if (status) {
+            status.style.display =
+              "block";
+
+            status.textContent =
+              `Imported ${importedCount} articles from CSV.`;
+
+            setTimeout(() => {
+              status.style.display =
+                "none";
+            }, 4000);
+          }
+
+          const firstTitle =
+            Object.keys(
+              localPages
+            )[0];
+
+          if (firstTitle) {
+            fetchWikiPage(
+              firstTitle,
+              false
+            );
+          }
+        };
+
+      reader.readAsText(file);
+
+      event.target.value =
+        "";
+    }
+
+    function exportPagesToCsv() {
+      const allPages =
+        {
+          ...BUILTIN_PAGES,
+          ...getLocalPages()
+        };
+
+      const entries =
+        Object.entries(
+          allPages
+        );
+
+      if (!entries.length) {
+        alert(
+          "No pages available to export."
+        );
+
+        return;
+      }
+
+      const csvRows =
+        ["Title,Content"];
+
+      for (
+        const [title, content]
+        of entries
+      ) {
+        if (
+          !title.trim()
+        ) {
+          continue;
+        }
+
+        csvRows.push(
+          `${escapeCsvCell(title)},${escapeCsvCell(content)}`
+        );
+      }
+
+      const csvString =
+        "\uFEFF" +
+        csvRows.join(
+          "\r\n"
+        );
+
+      const blob =
+        new Blob(
+          [csvString],
+          {
+            type:
+              "text/csv;charset=utf-8;"
+          }
+        );
+
+      const url =
+        URL.createObjectURL(
+          blob
+        );
+
+      const link =
+        document.createElement(
+          "a"
+        );
+
+      link.href = url;
+      link.download =
+        `studypedia-backup-${new Date().toISOString().slice(0, 10)}.csv`;
+
+      document.body.appendChild(
+        link
+      );
+
+      link.click();
+
+      document.body.removeChild(
+        link
+      );
+
+      URL.revokeObjectURL(
+        url
+      );
+    }
+    async function fetchTalkMessages() {
+      if (!currentPageTitle) {
+        throw new Error("No page is selected.");
+      }
+
+      const response =
+        await fetch(
+          `${SCRIPT_URL}?talkMessages=true&page=${encodeURIComponent(currentPageTitle)}`,
+          {
+            method: "GET",
+            redirect: "follow"
+          }
+        );
+
+      if (!response.ok) {
+        throw new Error(
+          `HTTP ${response.status}`
+        );
+      }
+
+      return response.json();
+    }
+
+    function formatTalkTimestamp(timestamp) {
+      if (!timestamp) {
+        return "Unknown time";
+      }
+
+      try {
+        return new Date(timestamp).toLocaleString();
+      } catch (error) {
+        return timestamp;
+      }
+    }
+
+    function groupTalkMessages(messages) {
+      const threads = {};
+
+      (messages || []).forEach(message => {
+        const threadId =
+          String(message.threadId || "");
+
+        if (!threadId) {
+          return;
+        }
+
+        if (!threads[threadId]) {
+          threads[threadId] = {
+            threadId,
+            topic:
+              message.topic ||
+              "Discussion",
+            posts: []
+          };
+        }
+
+        if (message.topic) {
+          threads[threadId].topic =
+            message.topic;
+        }
+
+        threads[threadId].posts.push(message);
+      });
+
+      return Object.values(threads);
+    }
+
+async function openTalkBoardModal(pageTitle) {
+  if (pageTitle) {
+    currentPageTitle = pageTitle;
+  }
+      const modal =
+        document.getElementById("talk-board-modal");
+
+      const title =
+        document.getElementById("talk-board-title");
+
+      const body =
+        document.getElementById("talk-board-body");
+
+      if (!modal || !title || !body) {
+        return;
+      }
+
+      title.textContent =
+        `Talk: ${currentPageTitle || "No page"}`;
+
+      body.innerHTML =
+        '<p style="color:var(--text-muted)">Loading discussions...</p>';
+
+      modal.style.display = "flex";
+
+      try {
+        const data =
+          await fetchTalkMessages();
+
+        if (data.status !== "success") {
+          throw new Error(
+            data.message ||
+            "Could not load discussions."
+          );
+        }
+
+        renderTalkBoard(
+          body,
+          data.messages || []
+        );
+      } catch (error) {
+        body.innerHTML =
+          `<div class="wiki-ambox ambox-issue">
+            <div class="ambox-text">
+              <strong>Error Loading Discussions</strong>
+              ${escapeHtml(error.message)}
+            </div>
+          </div>`;
+      }
+    }
+
+    function closeTalkBoardModal() {
+      const modal =
+        document.getElementById("talk-board-modal");
+
+      if (modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    function renderTalkBoard(container, messages) {
+      const threads =
+        groupTalkMessages(messages);
+
+      let html =
+        `
+          <div class="talk-new-topic">
+            <label for="talk-new-topic-title">
+              <strong>New topic</strong>
+            </label>
+
+            <input id="talk-new-topic-title"
+                   type="text"
+                   maxlength="120"
+                   placeholder="Topic title">
+
+            <textarea id="talk-new-topic-message"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Write the first post..."></textarea>
+
+            <button type="button"
+                    class="save-btn"
+                    onclick="postTalkTopic()">
+              Start Discussion
+            </button>
+          </div>
+        `;
+
+      if (!threads.length) {
+        html +=
+          `
+            <p style="color:var(--text-muted);margin-top:16px;">
+              No discussions yet. Start the first topic.
+            </p>
+          `;
+      } else {
+        html +=
+          '<div class="talk-thread-list">';
+
+        threads.forEach(thread => {
+          html +=
+            `
+              <section class="talk-thread">
+                <h3 class="talk-thread-title">
+                  ${escapeHtml(thread.topic)}
+                </h3>
+
+                <div class="talk-post-list">
+            `;
+
+          thread.posts.forEach(post => {
+            html +=
+              `
+                <article class="talk-post">
+                  <div class="talk-post-meta">
+                    <strong>${escapeHtml(post.displayName)}</strong>
+                    <span>${escapeHtml(formatTalkTimestamp(post.postedAt))}</span>
+                  </div>
+
+                  <div class="talk-post-message">
+                    ${escapeHtml(post.message).replace(/\n/g, "<br>")}
+                  </div>
+                </article>
+              `;
+          });
+
+          html +=
+            `
+                </div>
+
+                <textarea class="talk-reply-input"
+                          id="reply-${escapeAttribute(thread.threadId)}"
+                          rows="3"
+                          maxlength="2000"
+                          placeholder="Write a reply..."></textarea>
+
+                <button type="button"
+                        class="sync-btn"
+                        onclick="postTalkReply('${escapeAttribute(thread.threadId)}')">
+                  Reply
+                </button>
+              </section>
+            `;
+        });
+
+        html += "</div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    async function postTalkTopic() {
+      const topicInput =
+        document.getElementById("talk-new-topic-title");
+
+      const messageInput =
+        document.getElementById("talk-new-topic-message");
+
+      if (!topicInput || !messageInput) {
+        return;
+      }
+
+      await postTalkMessage({
+        topic: topicInput.value,
+        message: messageInput.value,
+        threadId: ""
+      });
+    }
+
+    async function postTalkReply(threadId) {
+      const input =
+        document.getElementById(
+          `reply-${threadId}`
+        );
+
+      if (!input) {
+        return;
+      }
+
+      await postTalkMessage({
+        topic: "",
+        message: input.value,
+        threadId
+      });
+    }
+
+    async function postTalkMessage(payload) {
+      const topic =
+        String(payload.topic || "").trim();
+
+      const message =
+        String(payload.message || "").trim();
+
+      if (payload.threadId === "" && !topic) {
+        alert("Please enter a topic title.");
+        return;
+      }
+
+      if (!message) {
+        alert("Please enter a message.");
+        return;
+      }
+
+      try {
+        const response =
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: {
+              "Content-Type":
+                "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+              action: "postTalkMessage",
+              page: currentPageTitle,
+              topic,
+              message,
+              threadId:
+                payload.threadId || "",
+              displayName:
+                activeWikiUser
+            })
+          });
+
+        if (!response.ok) {
+          throw new Error(
+            `HTTP ${response.status}`
+          );
+        }
+
+        const result =
+          await response.json();
+
+        if (result.status !== "success") {
+          throw new Error(
+            result.message ||
+            "Discussion post was rejected."
+          );
+        }
+
+        await openTalkBoardModal();
+      } catch (error) {
+        alert(
+          `Could not post discussion message: ${error.message}`
+        );
+      }
+    }
+    async function fetchPageChangelog(title) {
+      const response =
+        await fetch(
+          `${SCRIPT_URL}?page=${encodeURIComponent(title)}&changelog=true`,
+          {
+            method: "GET",
+            redirect: "follow"
+          }
+        );
+
+      if (!response.ok) {
+        throw new Error(
+          `HTTP ${response.status}`
+        );
+      }
+
+      return response.json();
+    }
+
+    async function openChangelogModal() {
+      const modal =
+        document.getElementById(
+          "changelog-modal"
+        );
+
+      const titleElement =
+        document.getElementById(
+          "changelog-modal-title"
+        );
+
+      const body =
+        document.getElementById(
+          "changelog-modal-body"
+        );
+
+      const targetPage =
+        currentPageTitle ||
+        DEFAULT_WELCOME_PAGE;
+
+      titleElement.textContent =
+        `Revision History: ${targetPage}`;
+
+      body.innerHTML =
+        '<p style="color:var(--text-muted)">Loading history...</p>';
+
+      modal.style.display =
+        "flex";
+
+      try {
+        const data =
+          await fetchPageChangelog(
+            targetPage
+          );
+
+        if (
+          data.status === "error"
+        ) {
+          body.innerHTML =
+            `<div class="wiki-ambox ambox-notice">
+              <div class="ambox-text">
+                <strong>No History Found</strong>
+                ${escapeHtml(data.message || "")}
+              </div>
+            </div>`;
+
+          return;
+        }
+
+        const logs =
+          data.changelog ||
+          [];
+
+        if (!logs.length) {
+          body.innerHTML =
+            '<p style="color:var(--text-muted)">No changes recorded for this page yet.</p>';
+          return;
+        }
+
+        body.innerHTML =
+          `<div class="changelog-list">
+            ${[...logs].reverse().map(entry => {
+              let date =
+                entry.timestamp ||
+                "Unknown";
+
+              if (
+                date !== "Legacy" &&
+                date !== "Unknown"
+              ) {
+                try {
+                  date =
+                    new Date(
+                      date
+                    ).toLocaleString();
+                } catch (error) {
+                  // Keep the original timestamp.
+                }
+              }
+
+              return `
+                <div class="changelog-item">
+                  <div class="changelog-meta">
+                    ${escapeHtml(date)}
+                  </div>
+                  <div>
+                    ${escapeHtml(entry.change || "")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>`;
+      } catch (error) {
+        body.innerHTML =
+          `<div class="wiki-ambox ambox-issue">
+            <div class="ambox-text">
+              <strong>Error Loading History</strong>
+              Could not load history: ${escapeHtml(error.message)}
+            </div>
+          </div>`;
+      }
+    }
+
+    function closeChangelogModal() {
+      const modal =
+        document.getElementById(
+          "changelog-modal"
+        );
+
+      if (modal) {
+        modal.style.display =
+          "none";
+      }
+    }
+
+    let activeWikiUser =
+      "StudentEditor";
+
+    try {
+      activeWikiUser =
+        localStorage
+          .getItem(
+            "studypedia_user"
+          ) ||
+        `Student_${Math.floor(Math.random() * 900 + 100)}`;
+    } catch (error) {
+      console.warn(
+        "Could not read username:",
+        error
+      );
+    }
+
+    function updateAccountDisplay() {
+      const username =
+        document.getElementById("current-username");
+
+      if (username) {
+        username.textContent = activeWikiUser;
+      }
+    }
+
+    function changeCurrentUser() {
+      const nextUser =
+        prompt(
+          "Enter your Studypedia username:",
+          activeWikiUser
+        );
+
+      if (nextUser && nextUser.trim()) {
+        activeWikiUser = nextUser.trim();
+
+        try {
+          localStorage.setItem(
+            "studypedia_user",
+            activeWikiUser
+          );
+        } catch (error) {
+          console.warn(
+            "Could not save username:",
+            error
+          );
+        }
+
+        updateAccountDisplay();
+      }
+    }
+
+
+    function clearOfflineStorage() {
+      if (
+        confirm(
+          "Clear offline cached articles from this browser?"
+        )
+      ) {
+        try {
+          localStorage.removeItem(
+            STORAGE_KEY
+          );
+        } catch (error) {
+          console.warn(
+            "Could not clear offline storage:",
+            error
+          );
+        }
+
+        populateDirectory(
+          DEFAULT_WELCOME_PAGE
+        );
+      }
+    }
+
+    document.addEventListener(
+      "click",
+      event => {
+        const menu =
+          document.getElementById(
+            "settings-menu"
+          );
+
+        if (
+          menu &&
+          menu.open &&
+          !menu.contains(
+            event.target
+          )
+        ) {
+          menu.removeAttribute(
+            "open"
+          );
+        }
+      }
+    );
+
+    window.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        updateAccountDisplay();
+
+
+
+        const dropdown =
+          document.getElementById(
+            "page-dropdown"
+          );
+
+        if (dropdown) {
+          dropdown.addEventListener(
+            "change",
+            event => {
+              fetchWikiPage(
+                event.target.value,
+                false
+              );
+            }
+          );
+        }
+
+        const toggleButton =
+          document.getElementById(
+            "sidebar-toggle"
+          );
+
+        const sidebar =
+          document.getElementById(
+            "main-sidebar"
+          );
+
+        if (
+          toggleButton &&
+          sidebar
+        ) {
+          toggleButton.addEventListener(
+            "click",
+            () => {
+              sidebar
+                .classList
+                .toggle(
+                  "open"
+                );
+            }
+          );
+        }
+
+        const year =
+          document.getElementById(
+            "copyright-year"
+          );
+
+        if (year) {
+          year.textContent =
+            new Date()
+              .getFullYear();
+        }
+
+        populateDirectory(
+          DEFAULT_WELCOME_PAGE
+        );
+      }
+    );
+function enableLocalLinkPreviews() {
+  const tooltip = document.createElement("div");
+  tooltip.id = "local-link-preview";
+  Object.assign(tooltip.style, {
+    display: "none",
+    position: "fixed",
+    zIndex: "9999",
+    maxWidth: "300px",
+    padding: "10px 12px",
+    background: "#0f172a",
+    color: "#f8fafc",
+    border: "1px solid #f59e0b",
+    borderRadius: "6px",
+    boxShadow: "0 4px 14px rgba(0,0,0,.4)",
+    fontSize: "13px",
+    lineHeight: "1.5",
+    pointerEvents: "none",
+    whiteSpace: "normal"
+  });
+  document.body.appendChild(tooltip);
+
+  function getPreviewText(raw) {
+    return String(raw || "")
+      .replace(/\{[^{}]*\}/g, " ")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 220);
+  }
+
+  document.addEventListener("mouseover", event => {
+    const link = event.target.closest("#page a.wiki-link[data-page]");
+    if (!link) return;
+
+    const title = link.dataset.page;
+    const pages = getLocalPages();
+    const raw = pages[title] || BUILTIN_PAGES[title];
+
+    if (!raw) return;
+
+    const preview = getPreviewText(raw);
+    if (!preview) return;
+
+    tooltip.textContent = preview;
+    tooltip.style.display = "block";
+
+    const rect = link.getBoundingClientRect();
+    const left = Math.min(
+      rect.left,
+      window.innerWidth - 320
+    );
+    const top = Math.min(
+      rect.bottom + 8,
+      window.innerHeight - 120
+    );
+
+    tooltip.style.left = `${Math.max(8, left)}px`;
+    tooltip.style.top = `${Math.max(8, top)}px`;
+  });
+
+  document.addEventListener("mouseout", event => {
+    const link = event.target.closest("#page a.wiki-link[data-page]");
+    if (link && !link.contains(event.relatedTarget)) {
+      tooltip.style.display = "none";
+    }
+  });
+}
+
+enableLocalLinkPreviews();
+  </script>
+</body>
+</html>
