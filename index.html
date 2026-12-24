@@ -313,7 +313,7 @@
         <h2>Sign Up</h2>
         <p>Create your free Studypedia account.</p>
 
-        <form action="/signup" method="post" autocomplete="on">
+<form id="signup-form" autocomplete="on">
           <div class="field">
             <label for="signup-username">Username</label>
             <input type="text" id="signup-username" name="username"
@@ -364,7 +364,7 @@
         <h2>Log In</h2>
         <p>Welcome back. Enter your details to continue.</p>
 
-        <form action="/login" method="post" autocomplete="on">
+<form id="login-form" autocomplete="on">
           <div class="field">
             <label for="login-identifier">Username or Email</label>
             <input type="text" id="login-identifier" name="identifier"
@@ -385,8 +385,8 @@
             </label>
             <a href="/forgot-password">Forgot password?</a>
           </div>
-<p class="form-message" id="signup-message"></p>
-          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+<p class="form-message" id="login-message"></p>
+<button type="submit" class="btn btn-primary btn-block">Log In</button>
 
           <p class="form-footer">
             New to Studypedia? <a href="#signup">Create an account</a>
