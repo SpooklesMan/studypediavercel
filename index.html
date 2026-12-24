@@ -256,6 +256,8 @@
       .top-nav a.hide-mobile { display: none; }
       .auth-section { grid-template-columns: 1fr; }
     }
+    .form-message { color: var(--error); font-size: 13px; min-height: 1em; }
+.form-message.ok { color: #10b981; }
   </style>
 </head>
 <body>
@@ -348,7 +350,7 @@
             <input type="checkbox" name="terms" value="accepted" required>
             I agree to the Terms of Use and Community Guidelines.
           </label>
-
+<p class="form-message" id="signup-message"></p>
           <button type="submit" class="btn btn-primary btn-block">Create Account</button>
 
           <p class="form-footer">
@@ -383,7 +385,7 @@
             </label>
             <a href="/forgot-password">Forgot password?</a>
           </div>
-
+<p class="form-message" id="signup-message"></p>
           <button type="submit" class="btn btn-primary btn-block">Log In</button>
 
           <p class="form-footer">
@@ -407,6 +409,89 @@
       © <span>2026</span> GameCore Corporation. Free student-run study guides.
     </p>
   </footer>
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmgrLNv34cdDU8q78FLaeV1acZK92W5302mY96x_V0Ch0w6pI4cfWpwrCYPXHUH4YT3Q/exec";
 
+  async function callScript(payload) {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return res.json();
+  }
+
+  function setMessage(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function saveSession(token, username, remember) {
+    const store = remember ? localStorage : sessionStorage;
+    const other = remember ? sessionStorage : localStorage;
+
+    other.removeItem("studypedia_token");
+    other.removeItem("studypedia_user");
+    store.setItem("studypedia_token", token);
+    store.setItem("studypedia_user", username);
+  }
+
+  document.getElementById("signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form));
+    const btn = form.querySelector("button[type=submit]");
+
+    if (data.password !== data.confirm_password) {
+      return setMessage("signup-message", "Passwords do not match.");
+    }
+
+    btn.disabled = true;
+    setMessage("signup-message", "Creating account...");
+
+    try {
+      const result = await callScript({
+        action: "signup",
+        username: data.username,
+        email: data.email,
+        password: data.password
+      });
+
+      if (result.status !== "success") throw new Error(result.message);
+
+      saveSession(result.token, result.username, false);
+      location.href = "wiki.html";
+    } catch (err) {
+      setMessage("signup-message", err.message || "Sign up failed. Try again.");
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form));
+    const btn = form.querySelector("button[type=submit]");
+
+    btn.disabled = true;
+    setMessage("login-message", "Logging in...");
+
+    try {
+      const result = await callScript({
+        action: "login",
+        identifier: data.identifier,
+        password: data.password
+      });
+
+      if (result.status !== "success") throw new Error(result.message);
+
+      saveSession(result.token, result.username, data.remember === "yes");
+      location.href = "wiki.html";
+    } catch (err) {
+      setMessage("login-message", err.message || "Log in failed. Try again.");
+      btn.disabled = false;
+    }
+  });
+</script>
 </body>
 </html>
